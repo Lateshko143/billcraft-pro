@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta
+      name="description"
+      content="BillCraft Pro — Offline-first GST Billing, Tax Invoice, Quotation & 80mm Thermal Receipt PWA with UPI QR codes, PDF export, and WhatsApp sharing."
+    />
+    <link rel="icon" type="image/png" href="./favicon-64x64.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>BillCraft Pro — GST Billing, Invoice &amp; Quotation PWA</title>
+    <script>
+      // Apply saved theme before first paint to prevent theme flash
+      (function () {
+        try {
+          var mode = localStorage.getItem('billcraft_theme') || 'system';
+          var isDark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CX3uN-Z7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLj_GV40.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
