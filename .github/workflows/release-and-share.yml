@@ -1,0 +1,160 @@
+name: Release Check and Social Share
+
+on:
+  push:
+    branches:
+      - main
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-showcase:
+    name: Verify Showcase Assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required launch and preview files exist
+        run: |
+          set -euo pipefail
+          test -f README.md || { echo "Missing README.md"; exit 1; }
+          test -f LAUNCH.md || { echo "Missing LAUNCH.md"; exit 1; }
+          if [ ! -f social-preview.png ] && [ ! -f social-preview.svg ]; then
+            echo "Missing social-preview.png and social-preview.svg"
+            exit 1
+          fi
+          echo "Verified required showcase files:"
+          ls -lh README.md LAUNCH.md social-preview.* 2>/dev/null || true
+
+  announce-release:
+    name: Generate Release Notes and Share
+    needs: verify-showcase
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      LIVE_DEMO_URL: https://lateshko143.github.io/billcraft-pro/
+      REPO_URL: https://github.com/Lateshko143/billcraft-pro
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      RELEASE_NAME: ${{ github.event.release.name }}
+      RELEASE_URL: ${{ github.event.release.html_url }}
+      RELEASE_ID: ${{ github.event.release.id }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Markdown release notes
+        run: |
+          set -euo pipefail
+          TITLE="${RELEASE_NAME:-BillCraft Pro ${RELEASE_TAG}}"
+          cat > release-notes.md <<EOF
+          ## ${TITLE}
+
+          **BillCraft Pro** — Mobile-first, 100% offline-first GST Billing, Invoice, Quotation & Payment Receipt PWA.
+
+          - **Live Interactive Demo:** ${LIVE_DEMO_URL} *(click **"Load Sample Data"**)*
+          - **Showcase Repository:** ${REPO_URL}
+          - **Release Tag:** \`${RELEASE_TAG}\`
+
+          ### Key Highlights
+          - React 19, TypeScript, Vite 6, Tailwind CSS v4 & IndexedDB (zero backend, zero API costs)
+          - Single-file white-label branding (\`brand.ts\`), logo upload, GSTIN validation & offline UPI QR
+          - Auto-incrementing numbering (\`INV-2026-001\`, \`QTN-2026-001\`, \`RCP-2026-001\`)
+          - Automatic CGST/SGST vs IGST (\`0%, 5%, 12%, 18%, 28%\`), HSN/SAC codes & Indian numbering words
+          - 3 A4 PDF templates (\`Modern\`, \`Classic\`, \`Minimal\`), \`80mm\` thermal receipt & WhatsApp share
+          - Dashboard KPIs, 6-month chart, Customers/Catalog directories, JSON backup & CA CSV export
+
+          ### White-Label Licensing & Buyout
+          - Non-exclusive white-label license: **\$499 / ₹42,000** (negotiable)
+          - Full exclusive buyout: **\$1,200 / ₹1,00,000** (negotiable)
+          - Contact: Latesh Kohad (\`lateshkohad143@gmail.com\`)
+          EOF
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+          # Append generated notes to the published GitHub Release when body is empty
+          CURRENT_BODY="$(gh api "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" --jq '.body // ""')"
+          if [ -z "${CURRENT_BODY}" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" \
+              -F "body=@release-notes.md" >/dev/null
+            echo "Updated GitHub Release ${RELEASE_TAG} with generated release notes."
+          else
+            echo "Release already has custom notes; keeping existing body."
+          fi
+
+      - name: Post announcement to Telegram (if configured)
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then
+            echo "Telegram secrets not configured — skipping Telegram notification."
+            exit 0
+          fi
+          MESSAGE="$(printf '🚀 BillCraft Pro %s Released!\n\nOffline-first GST Billing, Invoice, Quotation & UPI QR PWA (React 19, TypeScript, Vite 6, IndexedDB).\n\nLive Demo: %s\nRelease: %s\nShowcase: %s' \
+            "${RELEASE_TAG}" "${LIVE_DEMO_URL}" "${RELEASE_URL}" "${REPO_URL}")"
+          curl -fsSL -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}" \
+            --data-urlencode "disable_web_page_preview=false" >/dev/null
+          echo "Sent Telegram release announcement."
+
+      - name: Post announcement to Discord (if configured)
+        run: |
+          set -euo pipefail
+          if [ -z "${DISCORD_WEBHOOK_URL}" ]; then
+            echo "DISCORD_WEBHOOK_URL not configured — skipping Discord notification."
+            exit 0
+          fi
+          PAYLOAD="$(RELEASE_TAG="$RELEASE_TAG" LIVE_DEMO_URL="$LIVE_DEMO_URL" RELEASE_URL="$RELEASE_URL" REPO_URL="$REPO_URL" python3 -c '
+          import json, os
+          tag = os.environ["RELEASE_TAG"]
+          demo = os.environ["LIVE_DEMO_URL"]
+          rel = os.environ["RELEASE_URL"]
+          repo = os.environ["REPO_URL"]
+          print(json.dumps({
+              "content": (
+                  f"🚀 **BillCraft Pro {tag} Released!**\n"
+                  "Mobile-first, 100% offline GST Billing, Invoice, Quotation & UPI QR PWA.\n"
+                  f"• Live Demo: {demo}\n"
+                  f"• Release: {rel}\n"
+                  f"• Showcase: {repo}"
+              )
+          }))
+          ')"
+          curl -fsSL -X POST -H "Content-Type: application/json" -d "${PAYLOAD}" "${DISCORD_WEBHOOK_URL}" >/dev/null
+          echo "Sent Discord release announcement."
+
+      - name: Post announcement to X / LinkedIn webhook (if configured)
+        run: |
+          set -euo pipefail
+          if [ -z "${SOCIAL_WEBHOOK_URL}" ]; then
+            echo "SOCIAL_WEBHOOK_URL not configured — skipping social webhook notification."
+            exit 0
+          fi
+          PAYLOAD="$(RELEASE_TAG="$RELEASE_TAG" RELEASE_NAME="$RELEASE_NAME" LIVE_DEMO_URL="$LIVE_DEMO_URL" RELEASE_URL="$RELEASE_URL" REPO_URL="$REPO_URL" python3 -c '
+          import json, os
+          tag = os.environ["RELEASE_TAG"]
+          name = os.environ["RELEASE_NAME"]
+          print(json.dumps({
+              "project": "BillCraft Pro",
+              "tag": tag,
+              "title": name or f"BillCraft Pro {tag}",
+              "summary": "Offline-first GST Billing, Invoice, Quotation & UPI QR PWA built with React 19, TypeScript, Vite 6 & IndexedDB.",
+              "live_demo_url": os.environ["LIVE_DEMO_URL"],
+              "release_url": os.environ["RELEASE_URL"],
+              "repo_url": os.environ["REPO_URL"],
+              "contact": "lateshkohad143@gmail.com"
+          }))
+          ')"
+          curl -fsSL -X POST -H "Content-Type: application/json" -d "${PAYLOAD}" "${SOCIAL_WEBHOOK_URL}" >/dev/null
+          echo "Sent social webhook release payload."

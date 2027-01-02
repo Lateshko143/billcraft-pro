@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="BillCraft Pro — Offline-First GST Billing, Invoice &amp; UPI QR PWA">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090F1E" />
+      <stop offset="52%" stop-color="#14183D" />
+      <stop offset="100%" stop-color="#2E1F6B" />
+    </linearGradient>
+
+    <!-- Soft Accent Glows -->
+    <radialGradient id="glowIndigo" cx="80%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="12%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brand Icon Gradient -->
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Accent Bar Gradient -->
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="55%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Card Shadow -->
+    <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#030712" flood-opacity="0.58" />
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#030712" flood-opacity="0.4" />
+    </filter>
+
+    <!-- Subtle Dot Grid Pattern -->
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#94A3B8" fill-opacity="0.14" />
+    </pattern>
+
+    <clipPath id="qrClip">
+      <rect x="0" y="0" width="76" height="76" rx="8" />
+    </clipPath>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1280" height="640" fill="url(#bg)" />
+  <rect width="1280" height="640" fill="url(#glowIndigo)" />
+  <rect width="1280" height="640" fill="url(#glowEmerald)" />
+  <rect width="1280" height="640" fill="url(#dots)" />
+
+  <!-- Subtle Geometric Frame Line -->
+  <rect x="28" y="28" width="1224" height="584" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" />
+
+  <!-- Top Left Brand Lockup -->
+  <g transform="translate(80, 96)">
+    <!-- Logo Icon -->
+    <rect x="0" y="0" width="60" height="60" rx="16" fill="url(#iconGrad)" filter="url(#softShadow)" />
+    <path d="M19 15h17l7 7v23a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3z" fill="#FFFFFF" fill-opacity="0.96" />
+    <path d="M36 15v7h7" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" />
+    <rect x="22" y="27" width="16" height="3" rx="1.5" fill="#4F46E5" />
+    <rect x="22" y="34" width="12" height="3" rx="1.5" fill="#6366F1" fill-opacity="0.7" />
+    <circle cx="35.5" cy="40.5" r="3.2" fill="#10B981" />
+
+    <!-- Eyebrow Pill -->
+    <rect x="78" y="13" width="222" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.09" stroke="#A5B4FC" stroke-opacity="0.32" stroke-width="1.2" />
+    <circle cx="96" cy="30" r="4.5" fill="#34D399" />
+    <text x="110" y="35" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#E0E7FF">WHITE-LABEL GST PWA</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="80" y="256" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="-2.4" fill="#FFFFFF">BillCraft <tspan fill="#818CF8">Pro</tspan></text>
+
+  <!-- Accent Divider -->
+  <rect x="80" y="280" width="380" height="4" rx="2" fill="url(#lineGrad)" />
+
+  <!-- Subtitle -->
+  <text x="80" y="330" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.4" fill="#E2E8F0">Offline-First GST Billing, Invoice</text>
+  <text x="80" y="366" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.4" fill="#CBD5E1">&amp; UPI QR PWA</text>
+
+  <!-- Feature Badges Row 1 -->
+  <g transform="translate(80, 412)">
+    <!-- React 19 -->
+    <rect x="0" y="0" width="132" height="42" rx="21" fill="#1E293B" fill-opacity="0.92" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1.3" />
+    <circle cx="22" cy="21" r="5" fill="#38BDF8" />
+    <text x="36" y="26.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">React 19</text>
+
+    <!-- TypeScript -->
+    <rect x="148" y="0" width="150" height="42" rx="21" fill="#1E293B" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.5" stroke-width="1.3" />
+    <circle cx="170" cy="21" r="5" fill="#818CF8" />
+    <text x="184" y="26.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">TypeScript</text>
+
+    <!-- Zero Backend -->
+    <rect x="314" y="0" width="168" height="42" rx="21" fill="#064E3B" fill-opacity="0.72" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.3" />
+    <circle cx="336" cy="21" r="5" fill="#34D399" />
+    <text x="350" y="26.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#ECFDF5">Zero Backend</text>
+  </g>
+
+  <!-- Feature Badges Row 2 -->
+  <g transform="translate(80, 468)">
+    <!-- 80mm Thermal + A4 PDF -->
+    <rect x="0" y="0" width="268" height="42" rx="21" fill="#1E293B" fill-opacity="0.92" stroke="#A78BFA" stroke-opacity="0.48" stroke-width="1.3" />
+    <circle cx="22" cy="21" r="5" fill="#C4B5FD" />
+    <text x="36" y="26.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">80mm Thermal + A4 PDF</text>
+
+    <!-- CGST / IGST -->
+    <rect x="284" y="0" width="198" height="42" rx="21" fill="#1E293B" fill-opacity="0.92" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1.3" />
+    <circle cx="306" cy="21" r="5" fill="#FBBF24" />
+    <text x="320" y="26.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">CGST / SGST / IGST</text>
+  </g>
+
+  <!-- Bottom URL Bar -->
+  <g transform="translate(80, 548)">
+    <text x="0" y="0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="600" fill="#A5B4FC">lateshko143.github.io/billcraft-pro/</text>
+    <text x="372" y="0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="500" fill="#94A3B8">•  IndexedDB  •  WhatsApp Share  •  Vite 6</text>
+  </g>
+
+  <!-- Right Side: Back Thermal Receipt Card -->
+  <g transform="translate(996, 134) rotate(7)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="184" height="310" rx="14" fill="#F8FAFC" fill-opacity="0.96" />
+    <rect x="0" y="0" width="184" height="10" rx="5" fill="#0F172A" />
+    <text x="92" y="36" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">80mm THERMAL</text>
+    <line x1="20" y1="48" x2="164" y2="48" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+    <rect x="20" y="64" width="90" height="8" rx="4" fill="#94A3B8" />
+    <rect x="128" y="64" width="36" height="8" rx="4" fill="#475569" />
+    <rect x="20" y="84" width="76" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="124" y="84" width="40" height="8" rx="4" fill="#64748B" />
+    <rect x="20" y="104" width="94" height="8" rx="4" fill="#CBD5E1" />
+    <rect x="130" y="104" width="34" height="8" rx="4" fill="#64748B" />
+    <line x1="20" y1="128" x2="164" y2="128" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="20" y="150" font-family="'SFMono-Regular', Consolas, monospace" font-size="11" font-weight="700" fill="#334155">GST 18%</text>
+    <text x="164" y="150" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">₹3,780</text>
+    <rect x="20" y="168" width="144" height="30" rx="6" fill="#0F172A" />
+    <text x="92" y="188" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">TOTAL ₹24,780</text>
+    <!-- Mini Barcode -->
+    <g transform="translate(38, 220)" fill="#334155">
+      <rect x="0" y="0" width="4" height="44" />
+      <rect x="8" y="0" width="2" height="44" />
+      <rect x="14" y="0" width="6" height="44" />
+      <rect x="24" y="0" width="2" height="44" />
+      <rect x="30" y="0" width="5" height="44" />
+      <rect x="39" y="0" width="3" height="44" />
+      <rect x="46" y="0" width="6" height="44" />
+      <rect x="56" y="0" width="2" height="44" />
+      <rect x="62" y="0" width="4" height="44" />
+      <rect x="70" y="0" width="7" height="44" />
+      <rect x="81" y="0" width="3" height="44" />
+      <rect x="88" y="0" width="5" height="44" />
+      <rect x="97" y="0" width="2" height="44" />
+      <rect x="103" y="0" width="5" height="44" />
+    </g>
+    <text x="92" y="284" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="600" fill="#64748B">THANK YOU!</text>
+  </g>
+
+  <!-- Right Side: Primary A4 Invoice Preview Card -->
+  <g transform="translate(766, 86) rotate(-2.5)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="318" height="432" rx="20" fill="#FFFFFF" />
+    <!-- Top Indigo Stripe -->
+    <path d="M0 20A20 20 0 0 1 20 0H298A20 20 0 0 1 318 20V74H0Z" fill="#0F172A" />
+    <text x="24" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#818CF8">TAX INVOICE</text>
+    <text x="24" y="57" font-family="'SFMono-Regular', Consolas, monospace" font-size="18" font-weight="700" fill="#FFFFFF">INV-2026-001</text>
+
+    <!-- Paid Badge -->
+    <rect x="226" y="23" width="68" height="28" rx="14" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-width="1.2" />
+    <text x="260" y="42" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="0.8" fill="#6EE7B7">PAID</text>
+
+    <!-- Business Meta Skeleton -->
+    <rect x="24" y="96" width="128" height="10" rx="5" fill="#1E293B" />
+    <rect x="24" y="114" width="96" height="7" rx="3.5" fill="#94A3B8" />
+    <rect x="218" y="96" width="76" height="10" rx="5" fill="#CBD5E1" />
+    <rect x="234" y="114" width="60" height="7" rx="3.5" fill="#CBD5E1" />
+
+    <!-- Table Header -->
+    <rect x="24" y="144" width="270" height="28" rx="6" fill="#EEF2FF" />
+    <text x="34" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">ITEM / HSN</text>
+    <text x="182" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">GST</text>
+    <text x="284" y="162" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">AMOUNT</text>
+
+    <!-- Line Items -->
+    <rect x="34" y="188" width="118" height="8" rx="4" fill="#334155" />
+    <text x="182" y="196" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">18%</text>
+    <text x="284" y="196" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">₹14,000</text>
+    <line x1="24" y1="210" x2="294" y2="210" stroke="#F1F5F9" stroke-width="1.5" />
+
+    <rect x="34" y="226" width="98" height="8" rx="4" fill="#475569" />
+    <text x="182" y="234" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">18%</text>
+    <text x="284" y="234" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">₹7,000</text>
+    <line x1="24" y1="248" x2="294" y2="248" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <!-- Tax Breakdown -->
+    <text x="148" y="274" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">CGST (9%)</text>
+    <text x="284" y="274" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">₹1,890</text>
+    <text x="148" y="294" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">SGST (9%)</text>
+    <text x="284" y="294" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="11.5" font-weight="600" fill="#334155">₹1,890</text>
+
+    <!-- Grand Total Bar -->
+    <rect x="142" y="308" width="152" height="36" rx="8" fill="#4F46E5" />
+    <text x="154" y="331" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#E0E7FF">TOTAL</text>
+    <text x="284" y="332" text-anchor="end" font-family="'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="800" fill="#FFFFFF">₹24,780</text>
+
+    <!-- Vector UPI QR Block -->
+    <g transform="translate(24, 266)">
+      <rect x="0" y="0" width="90" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+      <g transform="translate(7, 7)" clip-path="url(#qrClip)" fill="#0F172A">
+        <!-- Finder TL -->
+        <rect x="0" y="0" width="22" height="22" rx="3" />
+        <rect x="4" y="4" width="14" height="14" rx="1.5" fill="#F8FAFC" />
+        <rect x="7" y="7" width="8" height="8" rx="1" />
+        <!-- Finder TR -->
+        <rect x="54" y="0" width="22" height="22" rx="3" />
+        <rect x="58" y="4" width="14" height="14" rx="1.5" fill="#F8FAFC" />
+        <rect x="61" y="7" width="8" height="8" rx="1" />
+        <!-- Finder BL -->
+        <rect x="0" y="54" width="22" height="22" rx="3" />
+        <rect x="4" y="58" width="14" height="14" rx="1.5" fill="#F8FAFC" />
+        <rect x="7" y="61" width="8" height="8" rx="1" />
+        <!-- Data modules -->
+        <rect x="28" y="2" width="6" height="6" />
+        <rect x="40" y="2" width="6" height="6" />
+        <rect x="34" y="10" width="6" height="6" />
+        <rect x="28" y="18" width="6" height="6" />
+        <rect x="42" y="18" width="6" height="6" />
+        <rect x="2" y="28" width="6" height="6" />
+        <rect x="14" y="28" width="6" height="6" />
+        <rect x="26" y="30" width="8" height="8" rx="2" fill="#4F46E5" />
+        <rect x="40" y="28" width="6" height="6" />
+        <rect x="54" y="28" width="6" height="6" />
+        <rect x="68" y="28" width="6" height="6" />
+        <rect x="8" y="38" width="6" height="6" />
+        <rect x="18" y="42" width="6" height="6" />
+        <rect x="36" y="42" width="6" height="6" />
+        <rect x="48" y="38" width="6" height="6" />
+        <rect x="62" y="40" width="6" height="6" />
+        <rect x="28" y="54" width="6" height="6" />
+        <rect x="42" y="54" width="6" height="6" />
+        <rect x="56" y="54" width="6" height="6" />
+        <rect x="70" y="54" width="6" height="6" />
+        <rect x="34" y="64" width="6" height="6" />
+        <rect x="48" y="64" width="6" height="6" />
+        <rect x="62" y="66" width="8" height="8" />
+        <rect x="28" y="70" width="6" height="6" />
+      </g>
+      <text x="45" y="106" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#0F172A">SCAN UPI QR</text>
+    </g>
+
+    <!-- Bottom Card Footer -->
+    <rect x="24" y="392" width="270" height="22" rx="6" fill="#F8FAFC" />
+    <text x="159" y="407" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B">Modern  •  Classic  •  Minimal  •  Offline PWA</text>
+  </g>
+</svg>
