@@ -27,7 +27,7 @@ All messaging reflects the showcase-only repository (`https://github.com/Lateshk
 > - **Print & Share Ready:** Export A4 PDFs in 3 templates (**Modern**, **Classic**, **Minimal**), print **80mm thermal receipts** for retail counters, embed offline scannable **UPI QR codes**, and share summaries on **WhatsApp** in one click.
 > - **White-Label Ready:** Rebrand name, colors, logo, and invoice prefixes (`INV-2026-001`, `QTN-2026-001`, `RCP-2026-001`) from a single `brand.ts` config file.
 >
-> 👉 **Try it instantly:** https://lateshko143.github.io/billcraft-pro/ *(click **"Load Sample Data"** on the Dashboard to test realistic invoices, charts, and PDF/thermal previews in 1 click!)*
+> 👉 **Try it live (no signup):** https://lateshko143.github.io/billcraft-pro/ *(set up your business profile or create your first invoice, quotation, or receipt directly in the browser!)*
 >
 > Available for B2B white-label licensing (`$499 / ₹42,000`, negotiable) or full exclusive buyout (`$1,200 / ₹1,00,000`, negotiable). Happy to answer any questions about the offline architecture, PWA setup, or GST calculations—or reach me directly at `lateshkohad143@gmail.com`.
 
@@ -50,8 +50,8 @@ Small shops, clinics, and freelancers in India often deal with two headaches in 
 
 I built **BillCraft Pro** — a mobile-first, installable PWA that runs **100% client-side** with zero backend and zero paid API calls.
 
-**Live Interactive Demo (no signup):** https://lateshko143.github.io/billcraft-pro/  
-*(Click **"Load Sample Data"** on the dashboard to populate realistic invoices, customers, and a 6-month chart.)*
+**Live App (no signup):** https://lateshko143.github.io/billcraft-pro/  
+*(Set up your business details or jump straight into creating your first GST invoice, quotation, or payment receipt locally.)*
 
 **Showcase Repo & Screenshots:** https://github.com/Lateshko143/billcraft-pro
 
@@ -79,7 +79,7 @@ Just launched BillCraft Pro — a 100% offline-first GST Billing, Invoice & UPI 
 ✅ Scannable UPI QR + 1-click WhatsApp share
 ✅ React 19 · TypeScript · Vite 6 · Tailwind v4
 
-Try it free (click "Load Sample Data"):
+Try it live (no signup):
 https://lateshko143.github.io/billcraft-pro/
 
 Showcase & white-label details:
@@ -94,7 +94,7 @@ Most GST billing tools either charge monthly forever or break the moment shop Wi
 
 So I built BillCraft Pro — a mobile-first, 100% offline GST Billing, Invoice, Quotation & Payment Receipt PWA with ZERO backend costs.
 
-Live demo (click "Load Sample Data"):
+Live app (no signup):
 https://lateshko143.github.io/billcraft-pro/ 🧵👇
 ```
 

@@ -64,7 +64,7 @@ jobs:
 
           **BillCraft Pro** — Mobile-first, 100% offline-first GST Billing, Invoice, Quotation & Payment Receipt PWA.
 
-          - **Live Interactive Demo:** ${LIVE_DEMO_URL} *(click **"Load Sample Data"**)*
+          - **Live Interactive App:** ${LIVE_DEMO_URL}
           - **Showcase Repository:** ${REPO_URL}
           - **Release Tag:** \`${RELEASE_TAG}\`
 
